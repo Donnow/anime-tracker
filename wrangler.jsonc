@@ -1,0 +1,23 @@
+{
+  "name": "anime-tracker",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": [
+      "/api/*"
+    ],
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "anime-tracker",
+      "database_id": "f213a462-3fbc-4367-ba1d-b8b0a3ac4d21"
+    }
+  ],
+  "vars": {
+    "SCHEDULE_URL": "https://raw.githubusercontent.com/Donnow/anime-tracker/refs/heads/main/public/schedule.json"
+  }
+}

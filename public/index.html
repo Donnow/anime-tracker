@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121217">
+  <meta name="description" content="查看日本新番的每日放送、找到 B 站入口、记录自己的追番进度。">
+  <title>放送簿 · 日本新番日历</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>放送簿</a>
+      <nav aria-label="主导航">
+        <button type="button" class="tab" id="calendar-tab" aria-current="page">放送日历</button>
+        <button type="button" class="tab" id="library-tab">我的追番</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow" id="intro-date"></p>
+      <h1 id="heading">新番放送日历</h1>
+      <p class="subhead" id="description">按日期查看日本新番，顺手记下看到第几集。</p>
+    </section>
+    <section id="calendar" aria-labelledby="day-title">
+      <div class="date-controls">
+        <button type="button" class="icon-button" id="previous" aria-label="前一天">‹</button>
+        <div class="days" id="days" aria-label="选择放送日期"></div>
+        <button type="button" class="icon-button" id="next" aria-label="后一天">›</button>
+      </div>
+      <div class="section-head">
+        <div><h2 id="day-title">今日放送</h2><span id="count" class="muted"></span></div>
+        <button type="button" id="today-button" class="quiet">回到今天</button>
+      </div>
+      <div class="cards" id="entries"></div>
+      <p class="muted footnote">日本放送日期来自 Bangumi。可推算的常规时刻显示为北京时间；B 站上架时间以站内为准。</p>
+    </section>
+    <section id="library" aria-labelledby="library-title" hidden>
+      <div class="section-head">
+        <div><h2 id="library-title">追番清单</h2><span class="muted" id="library-count"></span></div>
+        <div class="backup">
+          <button type="button" class="quiet" id="sync-button">云同步</button>
+          <button type="button" class="quiet" id="import-button">导入</button>
+          <button type="button" class="quiet" id="export-button">导出</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <div class="cards" id="tracked"></div>
+      <p id="sync-status" role="status" class="muted footnote"></p>
+    </section>
+    <p id="notice" role="status"></p>
+    <footer class="muted">
+      <span id="source-status">正在读取放送数据…</span>
+      <span>数据 <a href="https://bgm.tv/calendar" target="_blank" rel="noreferrer">Bangumi</a> · <a href="https://github.com/bangumi-data/bangumi-data" target="_blank" rel="noreferrer">bangumi-data</a></span>
+    </footer>
+  </main>
+  <dialog id="link-dialog">
+    <form id="link-form">
+      <h2>保存 B 站链接</h2>
+      <p id="link-title" class="muted"></p>
+      <label for="link-input">视频或番剧地址</label>
+      <input id="link-input" type="url" placeholder="https://www.bilibili.com/video/BV…" autocomplete="off">
+      <p id="link-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="quiet" id="clear-link">清除地址</button>
+        <button type="button" id="cancel-link">取消</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="sync-dialog" aria-labelledby="sync-title">
+    <form id="sync-form">
+      <h2 id="sync-title">云同步</h2>
+      <p class="muted">生成密钥后请妥善保存。其他设备输入同一个密钥即可读取和修改这份追番记录。</p>
+      <label for="sync-key">同步密钥</label>
+      <input type="password" id="sync-key" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p id="sync-notice" role="status" class="muted"></p>
+      <div id="sync-conflict" class="dialog-actions" hidden>
+        <button type="button" id="sync-use-cloud">用云端覆盖本机</button>
+        <button type="button" id="sync-keep-local">用本机覆盖云端</button>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="quiet" id="sync-disconnect" hidden>断开</button>
+        <button type="button" class="quiet" id="sync-close">关闭</button>
+        <button type="button" id="sync-retry" hidden>立即同步</button>
+        <button type="button" id="sync-generate">生成密钥</button>
+        <button type="button" id="sync-copy">复制密钥</button>
+        <button type="submit" id="sync-connect" class="primary">连接</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

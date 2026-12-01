@@ -1,0 +1,6 @@
+/schedule.json
+  Cache-Control: public, max-age=300
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; img-src 'self' https://lain.bgm.tv; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
