@@ -1,7 +1,7 @@
 {
   "name": "anime-tracker",
-  "main": "src/worker.js",
-  "compatibility_date": "2026-12-01",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-30",
   "workers_dev": true,
   "assets": {
     "directory": "./public",
